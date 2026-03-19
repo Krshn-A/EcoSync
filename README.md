@@ -46,7 +46,7 @@ EcoSync is a sustainability tracking and rewards platform built for UAE resident
 
 ```bash
 # Clone the repository
-git clone https://github.com/krishdevs/EcoSync.git
+git clone https://github.com/Krshn-A/EcoSync.git
 cd EcoSync
 
 # Install dependencies
