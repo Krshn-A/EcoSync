@@ -26,14 +26,7 @@ npm run preview
 
 The build includes TypeScript checks and writes the static site to `dist/`. The preview command serves that build locally.
 
-## Publish with GitHub Pages
-
-1. In GitHub, open **Settings > Pages > Build and deployment** and select **GitHub Actions** as the source.
-2. Commit and push these files to the repository's `master` or `main` branch.
-3. Open **Actions > Deploy EcoSync to GitHub Pages**. A push to either branch runs the workflow automatically. You can also select **Run workflow**.
-4. After deployment, open the URL shown in the deployment job or Pages settings. The project URL is normally `https://krshn-a.github.io/EcoSync/`.
-
-The workflow installs locked dependencies, runs lint and tests, builds the site, and deploys `dist/`. If organization policies restrict Actions or Pages, a repository administrator must enable them. No secrets are required.
+## Site Live At: https://krshn-a.github.io/EcoSync/ 
 
 ## Other static hosts
 
