@@ -2,12 +2,13 @@ import { BottomNav } from "@/components/BottomNav";
 import { ConsumptionCard } from "@/components/ConsumptionCard";
 import { Zap, Droplet, Sparkles } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { mockEcoCredits } from "@/lib/mockData";
+import { useEco } from "@/lib/ecoContext";
 
 export default function Dashboard() {
-  const totalCredits = mockEcoCredits.total;
-  const electricityCredits = mockEcoCredits.electricity;
-  const waterCredits = mockEcoCredits.water;
+  const { state } = useEco();
+  const totalCredits = state.balance;
+  const electricityCredits = 450;
+  const waterCredits = 390;
 
   return (
     <div className="min-h-screen bg-background pb-20">
@@ -20,7 +21,8 @@ export default function Dashboard() {
             <span className="text-base sm:text-lg opacity-90">Eco Credits</span>
             <Sparkles className="h-5 w-5 sm:h-6 sm:w-6 ml-2 animate-pulse-eco" />
           </div>
-          
+
+          <p className="text-xs opacity-80">Lifetime credits by source</p>
           <div className="grid grid-cols-2 gap-2 sm:gap-3 mt-4">
             <Card className="bg-white/10 backdrop-blur border-white/20 p-2.5 sm:p-3 rounded-xl hover:bg-white/15 transition-all duration-300 hover:scale-105 animate-scale-in" style={{ animationDelay: '0.2s' }}>
               <Zap className="h-4 w-4 sm:h-5 sm:w-5 mb-1 text-energy" />
@@ -40,7 +42,7 @@ export default function Dashboard() {
       <main className="max-w-lg mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-4">
         <div>
           <h2 className="text-lg sm:text-xl font-bold text-foreground mb-4 animate-slide-up">This Week's Usage</h2>
-          
+
           <div className="space-y-3 sm:space-y-4">
             <ConsumptionCard
               icon={Zap}
@@ -49,9 +51,9 @@ export default function Dashboard() {
               limit={500}
               unit="kWh"
               color="primary"
-              credits={450}
+              credits={89}
             />
-            
+
             <ConsumptionCard
               icon={Droplet}
               title="Water"
@@ -59,7 +61,7 @@ export default function Dashboard() {
               limit={2200}
               unit="L"
               color="secondary"
-              credits={390}
+              credits={78}
             />
           </div>
         </div>
@@ -73,8 +75,8 @@ export default function Dashboard() {
             <h3 className="font-semibold text-foreground text-sm sm:text-base">Outstanding Performance!</h3>
           </div>
           <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-            You're using <span className="font-semibold text-primary">15% less</span> than your dynamic limit this week. 
-            Keep it up and you'll earn <span className="font-semibold text-energy">bonus credits</span> by Friday!
+            You're using <span className="font-semibold text-primary">16% less</span> than your dynamic limit this week.
+            These are sample usage figures for the demo.
           </p>
         </Card>
       </main>

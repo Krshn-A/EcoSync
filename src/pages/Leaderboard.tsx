@@ -6,13 +6,14 @@ import { Leaf, Droplet, Zap, Award, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Share2 } from "lucide-react";
 import { toast } from "sonner";
-import { mockEcoCredits } from "@/lib/mockData";
+import { useEco } from "@/lib/ecoContext";
+import { initialState } from "@/lib/ecoStore";
 
 const communityLeaders = [
   { rank: 1, name: "Ahmed Al Maktoum", credits: 1847, isCurrentUser: false },
   { rank: 2, name: "Sara Mohammed", credits: 1692, isCurrentUser: false },
   { rank: 3, name: "Omar Hassan", credits: 1543, isCurrentUser: false },
-  { rank: 4, name: "You", credits: mockEcoCredits.total, isCurrentUser: true },
+  { rank: 4, name: "You", credits: initialState.balance, isCurrentUser: true },
   { rank: 5, name: "Fatima Ali", credits: 789, isCurrentUser: false },
 ];
 
@@ -23,10 +24,18 @@ const badges = [
 ];
 
 export default function Leaderboard() {
-  const handleShare = () => {
-    toast.success("Shared!", {
-      description: "Your Eco achievements have been shared to your social media.",
-    });
+  const { state } = useEco();
+  const handleShare = async () => {
+    const text = "My EcoSync demo achievements: Eco Hero and Water Saver.";
+    try {
+      if (navigator.share) await navigator.share({ title: "EcoSync achievements", text });
+      else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(text);
+        toast.success("Achievements copied");
+      } else toast.error("Sharing is unavailable in this browser.");
+    } catch (error) {
+      if (!(error instanceof Error && error.name === "AbortError")) toast.error("Unable to share achievements.");
+    }
   };
 
   return (
@@ -43,7 +52,7 @@ export default function Leaderboard() {
             </div>
             <div className="bg-white/10 backdrop-blur border border-white/20 rounded-xl p-3 flex-1">
               <p className="text-xs opacity-80">Total Credits</p>
-              <p className="text-2xl font-bold">{mockEcoCredits.total.toLocaleString()}</p>
+              <p className="text-2xl font-bold">{(state.balance + state.redemptions.reduce((sum, item) => sum + item.cost, 0)).toLocaleString()}</p>
             </div>
           </div>
         </div>

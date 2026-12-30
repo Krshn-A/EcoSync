@@ -3,7 +3,6 @@ import { Card } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Lightbulb, TrendingDown, TrendingUp, Zap, Droplet, Sparkles } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
-import { mockEcoCredits } from "@/lib/mockData";
 
 export default function Insights() {
   const smartTips = [
@@ -72,7 +71,7 @@ export default function Insights() {
                 Credits Earned Today
               </h3>
               <div className="flex items-baseline gap-2 mb-4">
-                <span className="text-4xl font-bold text-energy">38</span>
+                <span className="text-4xl font-bold text-energy">23</span>
                 <TrendingUp className="h-5 w-5 text-energy" />
                 <span className="text-sm text-muted-foreground">+5 from yesterday</span>
               </div>
@@ -109,9 +108,9 @@ export default function Insights() {
                 <div>
                   <div className="flex justify-between text-sm mb-1">
                     <span className="text-muted-foreground">Water</span>
-                    <span className="font-semibold text-secondary">-18% vs limit</span>
+                    <span className="font-semibold text-secondary">-16% vs limit</span>
                   </div>
-                  <Progress value={82} className="h-2" />
+                  <Progress value={84} className="h-2" />
                 </div>
               </div>
             </Card>
@@ -123,7 +122,7 @@ export default function Insights() {
                 Credits Earned This Week
               </h3>
               <div className="flex items-baseline gap-2 mb-4">
-                <span className="text-4xl font-bold text-energy">247</span>
+                <span className="text-4xl font-bold text-energy">167</span>
                 <TrendingUp className="h-5 w-5 text-energy" />
                 <span className="text-sm text-muted-foreground">+32 from last week</span>
               </div>
@@ -174,7 +173,7 @@ export default function Insights() {
                 Credits Earned This Month
               </h3>
               <div className="flex items-baseline gap-2 mb-4">
-                <span className="text-4xl font-bold text-energy">1,042</span>
+                <span className="text-4xl font-bold text-energy">703</span>
                 <TrendingUp className="h-5 w-5 text-energy" />
                 <span className="text-sm text-muted-foreground">+187 from last month</span>
               </div>

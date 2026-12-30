@@ -1,69 +1,46 @@
-# EcoSync 🌿
+# EcoSync
 
-**Earn Green. Live Smart.**
+EcoSync is a responsive sustainability tracking and rewards demo for UAE households. Explore sample electricity and water usage, insights, leaderboards, and rewards. Profile changes and demo redemptions are saved in the browser's local storage on the current device.
 
-EcoSync is a sustainability tracking and rewards platform built for UAE residents. It helps users monitor their electricity and water consumption in real-time, earn Eco Credits for staying under personalized limits, and redeem those credits for real-world rewards.
+## Run locally
 
-## Features
-
-- **Real-time Consumption Tracking** — Monitor electricity (kWh) and water (liters) usage against dynamic personalized limits with live progress indicators.
-- **Eco Credits System** — Earn credits daily by consuming less than your limits. Credits accumulate and can be redeemed for rewards.
-- **Rewards Marketplace** — Redeem credits for Dubai Metro rides, electricity bill discounts, Museum of the Future tickets, mall vouchers, and more across Utilities, Lifestyle, Transport, and Health categories.
-- **Analytics & Insights** — View daily, weekly, and monthly consumption trends, performance metrics, and smart tips to improve sustainability.
-- **Leaderboards** — Compete on Community, City (district-level), and Workplace leaderboards. Unlock achievement badges like "Eco Hero" and "Water Saver."
-- **Profile & Integrations** — UAE Pass authentication, linked DEWA and DIWA services, household configuration, and notification preferences.
-
-## Pages
-
-| Route | Description |
-|-------|-------------|
-| `/` | Landing page with features overview and call-to-action |
-| `/dashboard` | Consumption overview, credits balance, weekly usage |
-| `/rewards` | Browse and redeem rewards |
-| `/insights` | Analytics, performance metrics, smart tips |
-| `/leaderboard` | Rankings and achievement badges |
-| `/profile` | User settings, household info, linked services |
-
-## Tech Stack
-
-- **React 18** + **TypeScript**
-- **Vite** — Build tool
-- **Tailwind CSS** — Styling
-- **shadcn/ui** + **Radix UI** — Component library
-- **Recharts** — Data visualizations
-- **React Router v6** — Routing
-- **React Query** — Server state management
-- **React Hook Form** + **Zod** — Form handling and validation
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js (v18+)
-- npm
-
-### Installation
+Install Node.js 22.12 or newer and npm, then run
 
 ```bash
-# Clone the repository
 git clone https://github.com/Krshn-A/EcoSync.git
 cd EcoSync
-
-# Install dependencies
-npm install
-
-# Start the development server
+npm ci
 npm run dev
 ```
 
-The app will be available at `http://localhost:5173`.
+Open the local URL printed by Vite.
 
-### Build
+## Verify and build
 
 ```bash
+npm run lint
+npm test
 npm run build
+npm run preview
 ```
 
-## License
+The build includes TypeScript checks and writes the static site to `dist/`. The preview command serves that build locally.
 
-This project is open source and available under the [MIT License](LICENSE).
+## Publish with GitHub Pages
+
+1. In GitHub, open **Settings > Pages > Build and deployment** and select **GitHub Actions** as the source.
+2. Commit and push these files to the repository's `master` or `main` branch.
+3. Open **Actions > Deploy EcoSync to GitHub Pages**. A push to either branch runs the workflow automatically. You can also select **Run workflow**.
+4. After deployment, open the URL shown in the deployment job or Pages settings. The project URL is normally `https://krshn-a.github.io/EcoSync/`.
+
+The workflow installs locked dependencies, runs lint and tests, builds the site, and deploys `dist/`. If organization policies restrict Actions or Pages, a repository administrator must enable them. No secrets are required.
+
+## Other static hosts
+
+Use `npm ci` as the install command, `npm run build` as the build command, and `dist/` as the output directory. For manual hosting, upload the contents of `dist/`. Relative asset paths and hash-based routes support deployment at a domain root or a subdirectory.
+
+## Demo limitations
+
+This is a client-side prototype. Usage, credits, rankings and rewards are sample data. Redemptions create local demo receipts and do not issue real vouchers. UAE Pass, DEWA and DIWA are not connected. There is no backend, authentication, cross-device synchronization, or real-time meter feed. A production service requires authorized integrations, a secure backend, server-side credit accounting and redemption fulfillment, and appropriate privacy controls.
+
+To reset the demo, remove the `ecosync-demo-v1` key from the site's browser storage.

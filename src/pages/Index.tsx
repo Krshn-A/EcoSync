@@ -10,7 +10,7 @@ const Index = () => {
   const features = [{
     icon: Zap,
     title: "Track Consumption",
-    description: "Monitor electricity, water & transport usage in real-time",
+    description: "Explore sample electricity and water usage",
     color: "text-primary"
   }, {
     icon: Sparkles,
@@ -57,17 +57,17 @@ const Index = () => {
           <p className="text-lg md:text-xl mb-12 opacity-95 max-w-2xl mx-auto animate-slide-up drop-shadow-md bg-primary-dark/30 backdrop-blur-sm py-4 px-6 rounded-2xl border border-white/20" style={{
           animationDelay: '0.2s'
         }}>
-            UAE's premier sustainability tracking app. Monitor your consumption, earn rewards, and contribute to a greener future.
+            Explore a sustainability tracking and rewards demo for UAE households. Data is stored on this device.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up" style={{
           animationDelay: '0.3s'
         }}>
             <Button size="lg" className="bg-white text-primary hover:bg-white/95 font-semibold text-lg px-8 py-7 rounded-xl shadow-2xl hover:shadow-energy/20 transition-all" onClick={() => navigate("/dashboard")}>
-              Sign in with UAE Pass
+              Explore demo
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
-            <Button size="lg" variant="outline" className="bg-white/15 backdrop-blur-md border-2 border-white/30 text-white hover:bg-white/25 font-semibold text-lg px-8 py-7 rounded-xl shadow-xl" onClick={() => navigate("/dashboard")}>
+            <Button size="lg" variant="outline" className="bg-white/15 backdrop-blur-md border-2 border-white/30 text-white hover:bg-white/25 font-semibold text-lg px-8 py-7 rounded-xl shadow-xl" onClick={() => document.getElementById("how-it-works")?.scrollIntoView({ behavior: "smooth" })}>
               Learn More
             </Button>
           </div>
@@ -82,7 +82,7 @@ const Index = () => {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 px-6 bg-gradient-to-b from-background to-muted/20">
+      <section id="how-it-works" className="py-20 px-6 bg-gradient-to-b from-background to-muted/20">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
@@ -127,7 +127,7 @@ const Index = () => {
             Ready to Make a Difference?
           </h2>
           <p className="text-xl mb-8 opacity-90">
-            Join thousands of UAE residents earning rewards for sustainable living
+            Explore how sustainable habits can earn demo rewards.
           </p>
           <Button size="lg" className="bg-white text-primary hover:bg-white/90 font-semibold text-lg px-10 py-6 rounded-xl shadow-xl" onClick={() => navigate("/dashboard")}>
             Get Started Now

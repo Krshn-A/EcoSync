@@ -6,52 +6,33 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Building2, CheckCircle2, Users, MapPin, Bell, LogOut, Edit, Camera, Save, X } from "lucide-react";
+import { Users, MapPin, Bell, LogOut, Edit, Save, X } from "lucide-react";
 import { toast } from "sonner";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useEco } from "@/lib/ecoContext";
 
 export default function Profile() {
   const [isEditOpen, setIsEditOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  
-  // Profile state
-  const [profile, setProfile] = useState({
-    name: "Ahmed Hassan",
-    emiratesId: "784-****-****-01",
-    location: "Dubai Marina",
-    householdSize: "4",
-    propertyType: "Apartment",
-    email: "ahmed.hassan@email.ae",
-    phone: "+971 50 *** ****",
-  });
-
-  const linkedAccounts = [
-    { name: "DEWA", status: "Connected", icon: Building2 },
-    { name: "DIWA", status: "Connected", icon: Building2 },
-  ];
+  const { state, saveProfile } = useEco();
+  const profile = state.profile;
+  const [draft, setDraft] = useState(profile);
+  const navigate = useNavigate();
 
   const handleSaveProfile = () => {
-    setIsLoading(true);
-    // Simulate API call
-    setTimeout(() => {
-      setIsLoading(false);
-      setIsEditOpen(false);
-      toast.success("Profile Updated", {
-        description: "Your profile has been updated successfully.",
-      });
-    }, 1000);
-  };
-
-  const handleDisconnect = () => {
-    toast.info("Sign Out", {
-      description: "You have been signed out successfully.",
-    });
+    if (!draft.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email.trim())) {
+      toast.error("Enter a name and valid email address.");
+      return;
+    }
+    saveProfile({ ...draft, name: draft.name.trim(), email: draft.email.trim() });
+    setIsEditOpen(false);
+    toast.success("Profile saved on this device");
   };
 
   const getInitials = (name: string) => {
     return name
-      .split(" ")
-      .map(n => n[0])
+      .trim().split(/\s+/)
+      .map(n => n[0] || "")
       .join("")
       .toUpperCase();
   };
@@ -68,24 +49,22 @@ export default function Profile() {
                   {getInitials(profile.name)}
                 </AvatarFallback>
               </Avatar>
-              <div className="absolute inset-0 bg-black/40 rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer">
-                <Camera className="h-6 w-6 text-white" />
-              </div>
             </div>
             <div className="flex-1">
               <div className="flex items-center gap-2">
                 <h1 className="text-2xl font-bold">{profile.name}</h1>
-                <Dialog open={isEditOpen} onOpenChange={setIsEditOpen}>
+                <Dialog open={isEditOpen} onOpenChange={(open) => { if (open) setDraft(profile); setIsEditOpen(open); }}>
                   <DialogTrigger asChild>
-                    <Button 
-                      size="sm" 
-                      variant="ghost" 
+                    <Button
+                      size="sm"
+                      aria-label="Edit profile"
+                      variant="ghost"
                       className="h-8 w-8 p-0 hover:bg-white/20 rounded-full"
                     >
                       <Edit className="h-4 w-4" />
                     </Button>
                   </DialogTrigger>
-                  <DialogContent className="sm:max-w-[425px] bg-card">
+                  <DialogContent className="sm:max-w-[425px] max-h-[90dvh] overflow-y-auto bg-card">
                     <DialogHeader>
                       <DialogTitle className="text-2xl font-bold">Edit Profile</DialogTitle>
                     </DialogHeader>
@@ -94,8 +73,8 @@ export default function Profile() {
                         <Label htmlFor="name">Full Name</Label>
                         <Input
                           id="name"
-                          value={profile.name}
-                          onChange={(e) => setProfile({...profile, name: e.target.value})}
+                          value={draft.name}
+                          onChange={(e) => setDraft({...draft, name: e.target.value})}
                           className="bg-background"
                         />
                       </div>
@@ -104,8 +83,8 @@ export default function Profile() {
                         <Input
                           id="email"
                           type="email"
-                          value={profile.email}
-                          onChange={(e) => setProfile({...profile, email: e.target.value})}
+                          value={draft.email}
+                          onChange={(e) => setDraft({...draft, email: e.target.value})}
                           className="bg-background"
                         />
                       </div>
@@ -113,18 +92,18 @@ export default function Profile() {
                         <Label htmlFor="phone">Phone Number</Label>
                         <Input
                           id="phone"
-                          value={profile.phone}
-                          onChange={(e) => setProfile({...profile, phone: e.target.value})}
+                          value={draft.phone}
+                          onChange={(e) => setDraft({...draft, phone: e.target.value})}
                           className="bg-background"
                         />
                       </div>
                       <div className="grid gap-2">
                         <Label htmlFor="location">Location</Label>
-                        <Select 
-                          value={profile.location} 
-                          onValueChange={(value) => setProfile({...profile, location: value})}
+                        <Select
+                          value={draft.location}
+                          onValueChange={(value) => setDraft({...draft, location: value})}
                         >
-                          <SelectTrigger className="bg-background">
+                          <SelectTrigger aria-label="Location" className="bg-background">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent className="bg-card">
@@ -138,11 +117,11 @@ export default function Profile() {
                       </div>
                       <div className="grid gap-2">
                         <Label htmlFor="household">Household Size</Label>
-                        <Select 
-                          value={profile.householdSize} 
-                          onValueChange={(value) => setProfile({...profile, householdSize: value})}
+                        <Select
+                          value={draft.householdSize}
+                          onValueChange={(value) => setDraft({...draft, householdSize: value})}
                         >
-                          <SelectTrigger className="bg-background">
+                          <SelectTrigger aria-label="Household size" className="bg-background">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent className="bg-card">
@@ -156,11 +135,11 @@ export default function Profile() {
                       </div>
                       <div className="grid gap-2">
                         <Label htmlFor="property">Property Type</Label>
-                        <Select 
-                          value={profile.propertyType} 
-                          onValueChange={(value) => setProfile({...profile, propertyType: value})}
+                        <Select
+                          value={draft.propertyType}
+                          onValueChange={(value) => setDraft({...draft, propertyType: value})}
                         >
-                          <SelectTrigger className="bg-background">
+                          <SelectTrigger aria-label="Property type" className="bg-background">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent className="bg-card">
@@ -176,33 +155,24 @@ export default function Profile() {
                       <Button
                         variant="outline"
                         onClick={() => setIsEditOpen(false)}
-                        disabled={isLoading}
+
                       >
                         <X className="h-4 w-4 mr-2" />
                         Cancel
                       </Button>
-                      <Button 
+                      <Button
                         onClick={handleSaveProfile}
-                        disabled={isLoading}
+
                         className="bg-primary hover:bg-primary/90"
                       >
-                        {isLoading ? (
-                          <>
-                            <div className="h-4 w-4 mr-2 animate-spin rounded-full border-2 border-background border-t-transparent" />
-                            Saving...
-                          </>
-                        ) : (
-                          <>
-                            <Save className="h-4 w-4 mr-2" />
-                            Save Changes
-                          </>
-                        )}
+                        <Save className="h-4 w-4 mr-2" />
+                        Save Changes
                       </Button>
                     </DialogFooter>
                   </DialogContent>
                 </Dialog>
               </div>
-              <p className="text-sm opacity-90">Emirates ID: {profile.emiratesId}</p>
+              <p className="text-sm opacity-90">Local demo profile</p>
               <div className="flex items-center gap-2 mt-1">
                 <MapPin className="h-4 w-4" />
                 <span className="text-sm">{profile.location}</span>
@@ -253,29 +223,24 @@ export default function Profile() {
           </div>
         </Card>
 
-        {/* Linked Accounts */}
-        <Card className="p-5 rounded-2xl border-border hover:shadow-lg transition-all duration-300 animate-fade-in" style={{ animationDelay: '0.2s' }}>
-          <h3 className="font-semibold mb-4 text-lg">Linked Government Services</h3>
-          <div className="space-y-3">
-            {linkedAccounts.map((account, index) => (
-              <div
-                key={account.name}
-                className="flex items-center justify-between p-3 bg-muted/20 rounded-xl hover:bg-muted/30 transition-all duration-300 hover:scale-[1.02]"
-                style={{ animationDelay: `${0.3 + index * 0.1}s` }}
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-primary/10 rounded-lg">
-                    <account.icon className="h-5 w-5 text-primary" />
-                  </div>
-                  <span className="font-medium">{account.name}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-primary animate-pulse-eco" />
-                  <span className="text-sm text-primary font-medium">{account.status}</span>
-                </div>
-              </div>
-            ))}
-          </div>
+        <Card className="p-5 rounded-2xl border-border">
+          <h3 className="font-semibold mb-3 text-lg">Government services</h3>
+          <p className="text-sm text-muted-foreground">UAE Pass, DEWA and DIWA are not connected in this demo.</p>
+        </Card>
+        <Card className="p-5 rounded-2xl border-border">
+          <h3 className="font-semibold mb-3 text-lg">Reward history</h3>
+          {state.redemptions.length === 0 ? (
+            <p className="text-sm text-muted-foreground">No demo rewards redeemed yet.</p>
+          ) : (
+            <ul className="space-y-3">
+              {state.redemptions.map((item, index) => (
+                <li key={index} className="flex justify-between gap-3 text-sm">
+                  <span>{item.title}<span className="block text-muted-foreground">{new Date(item.date).toLocaleDateString()}</span></span>
+                  <span>{item.cost} credits</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </Card>
 
         {/* Settings */}
@@ -287,7 +252,7 @@ export default function Profile() {
                 <Bell className="h-5 w-5 text-accent" />
                 <span className="font-medium">Notifications</span>
               </div>
-              <span className="text-sm text-primary font-medium">Enabled</span>
+              <span className="text-sm text-muted-foreground">Unavailable in demo</span>
             </div>
             <div className="flex items-center justify-between p-3 bg-muted/20 rounded-xl hover:bg-muted/30 transition-colors">
               <span className="font-medium">Language</span>
@@ -301,13 +266,13 @@ export default function Profile() {
         </Card>
 
         {/* Sign Out Button */}
-        <Button 
-          variant="outline" 
+        <Button
+          variant="outline"
           className="w-full gap-2 border-destructive/50 text-destructive hover:bg-destructive/10 transition-all duration-300 hover:scale-[1.02]"
-          onClick={handleDisconnect}
+          onClick={() => navigate("/")}
         >
           <LogOut className="h-4 w-4" />
-          Sign Out
+          Exit demo
         </Button>
       </main>
 

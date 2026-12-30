@@ -4,7 +4,7 @@ import { Zap, Landmark, Heart, ShoppingBag, Train } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { mockEcoCredits } from "@/lib/mockData";
+import { useEco } from "@/lib/ecoContext";
 
 const rewards = [
   {
@@ -50,16 +50,16 @@ const rewards = [
 ];
 
 export default function Rewards() {
-  const [userCredits, setUserCredits] = useState(mockEcoCredits.total);
+  const { state, redeem } = useEco();
+  const userCredits = state.balance;
   const [selectedCategory, setSelectedCategory] = useState("all");
 
-  const handleRedeem = (rewardTitle: string, cost: number) => {
-    if (userCredits >= cost) {
-      setUserCredits(prev => prev - cost);
-      toast.success("Reward Redeemed!", {
-        description: `${rewardTitle} has been added to your account. ${cost} credits deducted. Check your profile for the redemption code.`,
-      });
-    }
+  const handleRedeem = (reward: typeof rewards[number]) => {
+    if (userCredits < reward.cost) return;
+    redeem(reward);
+    toast.success("Demo reward redeemed", {
+      description: `${reward.title} was saved to your profile. ${reward.cost} credits deducted.`,
+    });
   };
 
   const filteredRewards = selectedCategory === "all" 
@@ -83,11 +83,12 @@ export default function Rewards() {
       {/* Rewards Grid */}
       <main className="max-w-lg mx-auto px-4 py-6">
         <Tabs defaultValue="all" className="mb-6" onValueChange={setSelectedCategory}>
-          <TabsList className="grid w-full grid-cols-4 bg-muted">
+          <TabsList className="grid w-full grid-cols-3 sm:grid-cols-5 bg-muted">
             <TabsTrigger value="all">All</TabsTrigger>
             <TabsTrigger value="utilities">Utilities</TabsTrigger>
             <TabsTrigger value="lifestyle">Lifestyle</TabsTrigger>
             <TabsTrigger value="transport">Transport</TabsTrigger>
+            <TabsTrigger value="health">Health</TabsTrigger>
           </TabsList>
         </Tabs>
 
@@ -101,7 +102,7 @@ export default function Rewards() {
               category={reward.category}
               description={reward.description}
               canAfford={userCredits >= reward.cost}
-              onRedeem={() => handleRedeem(reward.title, reward.cost)}
+              onRedeem={() => handleRedeem(reward)}
             />
           ))}
         </div>
